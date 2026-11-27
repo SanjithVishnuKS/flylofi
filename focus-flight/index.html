@@ -7619,15 +7619,20 @@ function refreshPassportData() {
   if (tableBody) {
     tableBody.innerHTML = log.map(row => `
       <tr>
-        <td>${row.date}</td>
+        <td>${escapeHtml(row.date)}</td>
         <td>${row.mode === 'car' ? '🚗 Drive' : row.mode === 'bus' ? '🚌 Sleeper' : '✈ Flight'}</td>
-        <td><strong>${row.dep} → ${row.dest}</strong></td>
-        <td>${row.seat || '14A'}</td>
-        <td>${row.duration} min</td>
-        <td><span style="color:#59dfa0;font-weight:700">✓ ${row.status || 'Completed'}</span></td>
+        <td><strong>${escapeHtml(row.dep)} → ${escapeHtml(row.dest)}</strong></td>
+        <td>${escapeHtml(row.seat || '14A')}</td>
+        <td>${Number(row.duration) || 45} min</td>
+        <td><span style="color:#59dfa0;font-weight:700">✓ ${escapeHtml(row.status || 'Completed')}</span></td>
       </tr>
     `).join('');
   }
+}
+
+function escapeHtml(str) {
+  if (!str) return '';
+  return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 
 function openPassportModal() {
@@ -7696,12 +7701,12 @@ function _legacyOpenPassportModalStub() {
   if (tableBody) {
     tableBody.innerHTML = log.map(row => `
       <tr>
-        <td>${row.date}</td>
+        <td>${escapeHtml(row.date)}</td>
         <td>${row.mode === 'car' ? '🚗 Drive' : row.mode === 'bus' ? '🚌 Sleeper' : '✈ Flight'}</td>
-        <td><strong>${row.dep} → ${row.dest}</strong></td>
-        <td>${row.seat || '14A'}</td>
-        <td>${row.duration} min</td>
-        <td><span style="color:#59dfa0;font-weight:700">✓ ${row.status || 'Completed'}</span></td>
+        <td><strong>${escapeHtml(row.dep)} → ${escapeHtml(row.dest)}</strong></td>
+        <td>${escapeHtml(row.seat || '14A')}</td>
+        <td>${Number(row.duration) || 45} min</td>
+        <td><span style="color:#59dfa0;font-weight:700">✓ ${escapeHtml(row.status || 'Completed')}</span></td>
       </tr>
     `).join('');
   }

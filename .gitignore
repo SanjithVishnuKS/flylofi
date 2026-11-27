@@ -38,3 +38,21 @@ media/flight/audio/*.orig.webm
 *.log
 *.tmp
 clean-base.apk
+
+# Security & Secret Safety
+*.env
+*.env.*
+*.secret
+*.token
+*.key
+*.pem
+*.p12
+
+# Local verification & scratch files
+verify_*.py
+test_*.py
+check_*.py
+scan_*.py
+dump_*.py
+scratch_*.js
+step_test.html
