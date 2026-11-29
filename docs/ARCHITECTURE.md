@@ -1,30 +1,101 @@
-# Architecture — Flylofi Focus Flight
+# Architecture
 
 ## 1. System Overview
-Static, offline-first client-side web application served globally through a Cloudflare Worker edge proxy backed by GitHub raw assets pinned to the latest `main` commit SHA.
+Flylofi Focus Flight is a zero-dependency, client-side Progressive Web App served globally through a Cloudflare Worker edge proxy pinned to GitHub `main` commit SHAs, alongside an offline Android APK build (`build_apk.py`).
 
-## 2. Technology Stack
+## 2. Architecture Pattern
+- **Pattern**: Serverless Edge Proxy + Client-Side Static SPA/PWA
+- **Reason**: Zero server maintenance, zero database attack surface, instant global edge delivery, and full offline capability on Web and Android.
+
+## 3. Technology Stack
 - **Frontend**: Vanilla HTML5, CSS3, ES6+ JavaScript, HTML5 Canvas 2D, Web Audio API
-- **Edge Proxy / CDN**: Cloudflare Worker (`focus-flight` at `focus-flight.always04king.workers.dev`)
-- **Storage**: Browser `localStorage` only (no backend database)
-- **Mobile Packaging**: `build_apk.py` packages `focus-flight/` assets into `focus-flight.apk` with v1/v2/v3 signatures and 4-byte ZIP alignment
+- **Backend / Edge Proxy**: Cloudflare Worker (`focus-flight` at `focus-flight.always04king.workers.dev`)
+- **Database**: None (Client-side `localStorage` only)
+- **Authentication**: None (Zero-account privacy model)
+- **Storage**: Browser `localStorage` + GitHub raw asset origin
+- **Hosting**: Cloudflare Workers + GitHub
+- **Payments / Email / Analytics**: None
 
-## 3. Key Paths
-- `focus-flight/app.html` (synced identically to `index.html` and `flylofi.html`)
-- `focus-flight/cruise.html` (embedded focus timer & scenery canvas)
-- `focus-flight/about.html` (maker essays & Dispatch Journal)
-- `focus-flight/privacy.html` (Zero-GPS Privacy Charter)
-- `build_apk.py` (Android APK packager & signer)
+## 4. System Components
+### Frontend (`focus-flight/app.html`, `cruise.html`, `about.html`, `privacy.html`)
+- **Responsibilities**:
+  - Render the 4-step booking wizard, Great-Circle tactical radar, and interactive boarding pass.
+  - Synthesize procedural Web Audio ambient soundscapes and haptics.
+  - Persist FlightLog, Nomad Passport tiers, and Dispatch Journal entries in `localStorage`.
 
-## 4. Performance Rules
-- **Lazy Cruise Iframe**: `#cruiseFrame` must start with `src="about:blank"` and only load `cruise.html?...` when `launchFlight()` runs. Reset to `about:blank` on exit (`exitCruiseTopBtn` / `homeNavButton`).
-- **Step-Aware Radar Loop**: `startRadarLoop()` runs at ~30fps (`>= 32ms` throttle) **only** when Step 2 is visible and `!document.hidden`. Call `stopRadarLoop()` on all other steps.
-- **Cached Radar Coordinates**: Precompute Great-Circle polar coordinates (`window._cachedBaseRadarPins`) when `depCode`, `targetMins`, or `mode` changes—never recompute spherical trig inside `requestAnimationFrame`.
-- **Zero Layout Thrashing**: In `initCraftMicroInteractions()`, cache `getBoundingClientRect()` on `mouseenter` and update transforms/CSS vars inside `requestAnimationFrame`.
+### Edge Worker (`focus-flight` on Cloudflare)
+- **Responsibilities**:
+  - Route clean URLs (`/`, `/about.html`, `/privacy.html`, `/cruise.html`, `/api/health`, binary downloads).
+  - Apply security headers and smart CDN cache policies.
+  - Fetch assets from GitHub with timeouts, exponential backoff retries, and a circuit breaker.
 
-## 5. Edge Worker Reliability (`focus-flight`)
-- **Timeouts**: `AbortSignal.timeout(4000)` on GitHub commit SHA lookup; `AbortSignal.timeout(6000)` on asset fetches.
-- **Retries**: `fetchWithRetry()` performs up to 2 retries with exponential backoff (`150ms * 2^attempt`).
-- **Circuit Breaker**: 5 consecutive upstream failures open the circuit for `15s`, returning `503` with `Retry-After: 15`.
-- **CDN Caching**: `.html`/`.json` use `no-cache, must-revalidate`; static media, CSS, JS, and binaries use `public, max-age=86400, stale-while-revalidate=604800`.
-- **Health Check**: `/api/health` returns JSON status, commit SHA, and `circuitOpen` state.
+### Native Packager (`build_apk.py`)
+- **Responsibilities**:
+  - Package `focus-flight/` web assets and `.webm` audio into `focus-flight.apk` with 4-byte ZIP alignment and APK Signature Scheme v2 + v3.
+
+## 5. Architecture Diagram
+`User (Browser / Android WebView) → Cloudflare Worker (Edge Cache + Security Headers + Circuit Breaker) → GitHub Raw (SHA-pinned main)`
+`Client State: User UI → Active Flight State → localStorage (FlightLog / Dispatches)`
+
+## 6. Data Flow
+1. User configures transit mode, duration, route, and seat in `app.html`.
+2. Client calculates Great-Circle distance and duration mathematically (zero GPS).
+3. User tears boarding pass or clicks `Board` / `Enter Cabin`.
+4. `launchFlight(data)` saves active flight to `localStorage` and sets `#cruiseFrame.src` to `cruise.html?...`.
+5. On timer completion, `cruise.html` posts `flylofi-landed` to parent window.
+6. `app.html` logs the completed voyage to `flylofi_flight_log_v1` and updates Nomad Passport miles/tier.
+7. Exiting cruise resets `#cruiseFrame.src` to `about:blank`.
+
+## 7. Project Structure
+```text
+d:\SERVER APP\
+├── AGENTS.md
+├── build_apk.py
+├── docs/
+│   ├── PRD.md
+│   ├── DESIGN_SYSTEM.md
+│   ├── ARCHITECTURE.md
+│   ├── DATABASE.md
+│   ├── SECURITY.md
+│   ├── CODE_STYLE.md
+│   ├── TESTING.md
+│   ├── AGENTS.md
+│   ├── UX_FLOWS.md
+│   ├── API.md
+│   └── WORKFLOW_AND_PROMPTS.md
+└── focus-flight/
+    ├── app.html (synced to index.html, flylofi.html)
+    ├── cruise.html
+    ├── about.html
+    ├── privacy.html
+    ├── app-controls.js
+    ├── focus-flight.apk
+    └── media/
+```
+
+## 8. Dependency Rules
+- Keep frontend 100% framework-free (no npm runtime bundles required).
+- `app.html`, `index.html`, and `flylofi.html` must remain byte-identical.
+- Never load `cruise.html` in `#cruiseFrame` before the user launches a flight.
+
+## 9. Key Technical Decisions
+- **Decision**: Pre-cache radar polar coordinates and throttle radar `rAF` to Step 2 only.
+  - **Context**: Running Great-Circle trig for 41 airports at 60fps while Step 2 was hidden caused UI lag.
+  - **Reason**: Eliminates background CPU/GPU drain while keeping Step 2 radar smooth at ~30fps.
+- **Decision**: Cache `getBoundingClientRect()` on `mouseenter` for tilt/spotlight effects.
+  - **Context**: Calling `getBoundingClientRect()` on every `mousemove` caused forced synchronous layouts.
+  - **Reason**: Zero layout thrashing during cursor movement.
+
+## 10. Performance Considerations
+- Lazy-load `#cruiseFrame` (`about:blank` initially and on exit).
+- Pause `cruise.html` `requestAnimationFrame` on `visibilitychange` when hidden.
+- Use solid machined backgrounds (`backdrop-filter: none`) on `.topbar` and `.booking`.
+- Cache static media/assets at Cloudflare edge (`max-age=86400, stale-while-revalidate=604800`).
+
+## 11. Scalability Considerations
+- Cloudflare Worker runs at the edge across 300+ PoPs with SHA-pinned asset caching; zero origin database bottlenecks.
+
+## 12. Failure Scenarios
+- **GitHub Raw times out**: `fetchWithRetry` retries up to 2 times with exponential backoff (`150ms`, `300ms`) and `AbortSignal.timeout(6000)`, falling back to `main` or `504`.
+- **Repeated upstream failures**: After 5 consecutive failures, the circuit breaker opens for `15s` and returns `503 Service Temporarily Unavailable` with `Retry-After: 15`.
+- **Offline / `localStorage` unavailable**: `try/catch` guards around all `localStorage` reads/writes fall back cleanly to default in-memory state.
