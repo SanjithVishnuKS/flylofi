@@ -14,23 +14,23 @@
 
   <style>
     :root {
-      --bg: #101415;
-      --bg-surface: #171d1f;
-      --bg-card: rgba(23, 29, 31, 0.88);
-      --bg-card-hover: rgba(28, 36, 39, 0.94);
-      --border: rgba(214, 206, 194, 0.14);
-      --border-accent: rgba(203, 45, 80, 0.45);
-      --text: #fbf8f1;
-      --text-muted: #8e9e99;
-      --text-dim: #5c6864;
-      --beige: #fbf8f1;
-      --beige-warm: #f4ede2;
-      --beige-dim: #d5cbba;
-      --accent: #a82342;
-      --accent-bright: #cb2d50;
-      --gold: #d4af37;
-      --gold-light: #f4e2a1;
-      --gold-dim: #8f7422;
+      --bg: #0c0c0e;
+      --bg-surface: #121216;
+      --bg-card: #121216;
+      --bg-card-hover: #18181d;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-accent: rgba(242, 76, 80, 0.4);
+      --text: #ffffff;
+      --text-muted: #8b8b95;
+      --text-dim: #62626c;
+      --beige: #ffffff;
+      --beige-warm: #f4f4f6;
+      --beige-dim: #a1a1aa;
+      --accent: #e5484d;
+      --accent-bright: #f24c50;
+      --gold: #f24c50;
+      --gold-light: #ff6b6e;
+      --gold-dim: #b8282d;
       
       --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
       --font-serif: 'Playfair Display', Georgia, serif;
@@ -48,9 +48,9 @@
     body {
       background-color: var(--bg);
       background-image: 
-        radial-gradient(circle at 50% 0%, rgba(203, 45, 80, 0.09) 0%, transparent 48%),
-        radial-gradient(circle at 15% 30%, rgba(212, 175, 55, 0.05) 0%, transparent 35%),
-        radial-gradient(circle at 85% 70%, rgba(203, 45, 80, 0.07) 0%, transparent 42%),
+        radial-gradient(circle at 50% 0%, rgba(242, 76, 80, 0.09) 0%, transparent 48%),
+        radial-gradient(circle at 15% 30%, rgba(242, 76, 80, 0.05) 0%, transparent 35%),
+        radial-gradient(circle at 85% 70%, rgba(242, 76, 80, 0.07) 0%, transparent 42%),
         linear-gradient(180deg, #0e1213 0%, #121719 100%);
       background-attachment: fixed;
       color: var(--text);
@@ -106,7 +106,7 @@
     .brand-crest {
       color: var(--gold);
       font-size: 16px;
-      filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.5));
+      filter: drop-shadow(0 0 8px rgba(242, 76, 80, 0.5));
     }
 
     .brand-tag {
@@ -116,9 +116,9 @@
       letter-spacing: 0.16em;
       padding: 2px 7px;
       border-radius: 999px;
-      background: rgba(212, 175, 55, 0.14);
+      background: rgba(242, 76, 80, 0.14);
       color: var(--gold-light);
-      border: 1px solid rgba(212, 175, 55, 0.3);
+      border: 1px solid rgba(242, 76, 80, 0.3);
     }
 
     .top-actions {
@@ -144,15 +144,15 @@
     }
 
     .nav-btn:hover {
-      background: rgba(203, 45, 80, 0.15);
+      background: rgba(242, 76, 80, 0.15);
       border-color: var(--accent-bright);
       color: #fff;
       transform: translateY(-1px);
-      box-shadow: 0 4px 14px rgba(203, 45, 80, 0.25);
+      box-shadow: 0 4px 14px rgba(242, 76, 80, 0.25);
     }
 
     .nav-btn.primary {
-      background: linear-gradient(135deg, rgba(203, 45, 80, 0.25), rgba(168, 35, 66, 0.15));
+      background: linear-gradient(135deg, rgba(242, 76, 80, 0.25), rgba(168, 35, 66, 0.15));
       border-color: var(--accent-bright);
       color: #fff;
     }
@@ -196,11 +196,11 @@
       height: 76px;
       margin: 0 auto 20px;
       border-radius: 50%;
-      border: 2px dashed rgba(212, 175, 55, 0.55);
-      background: radial-gradient(circle, rgba(212, 175, 55, 0.18), rgba(16, 20, 21, 0.9));
+      border: 2px dashed rgba(242, 76, 80, 0.55);
+      background: radial-gradient(circle, rgba(242, 76, 80, 0.18), rgba(16, 20, 21, 0.9));
       display: grid;
       place-items: center;
-      box-shadow: 0 0 28px rgba(212, 175, 55, 0.2);
+      box-shadow: 0 0 28px rgba(242, 76, 80, 0.2);
     }
 
     .maker-seal span {
@@ -325,7 +325,7 @@
       align-items: flex-start;
       padding: 14px 16px;
       background: rgba(255, 255, 255, 0.025);
-      border: 1px solid rgba(214, 206, 194, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 12px;
     }
 
@@ -400,7 +400,7 @@
     /* Composer Form */
     .dispatch-composer {
       background: linear-gradient(165deg, rgba(20, 26, 28, 0.95), rgba(12, 16, 17, 0.98));
-      border: 1px solid rgba(214, 206, 194, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 18px;
       padding: 24px;
       margin-bottom: 36px;
@@ -439,14 +439,14 @@
       padding: 4px 10px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(214, 206, 194, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.15);
       color: var(--text-muted);
       cursor: pointer;
       transition: all 0.2s ease;
     }
 
     .tag-pill:hover, .tag-pill.active {
-      background: rgba(203, 45, 80, 0.18);
+      background: rgba(242, 76, 80, 0.18);
       border-color: var(--accent-bright);
       color: #fff;
     }
@@ -472,7 +472,7 @@
     .composer-input, .composer-textarea {
       width: 100%;
       background: rgba(8, 11, 12, 0.8);
-      border: 1px solid rgba(214, 206, 194, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 10px;
       padding: 10px 14px;
       color: var(--text);
@@ -484,7 +484,7 @@
     .composer-input:focus, .composer-textarea:focus {
       outline: none;
       border-color: var(--accent-bright);
-      box-shadow: 0 0 0 3px rgba(203, 45, 80, 0.2);
+      box-shadow: 0 0 0 3px rgba(242, 76, 80, 0.2);
     }
 
     .composer-textarea {
@@ -499,7 +499,7 @@
       align-items: center;
       margin-top: 14px;
       padding-top: 14px;
-      border-top: 1px solid rgba(214, 206, 194, 0.08);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
       flex-wrap: wrap;
       gap: 10px;
     }
@@ -516,7 +516,7 @@
       gap: 8px;
       padding: 9px 22px;
       border-radius: 999px;
-      background: linear-gradient(135deg, #a82342, #cb2d50);
+      background: linear-gradient(135deg, #e5484d, #f24c50);
       border: 1px solid rgba(255, 255, 255, 0.2);
       color: #fff;
       font-family: var(--font-display);
@@ -524,13 +524,13 @@
       font-weight: 700;
       letter-spacing: 0.04em;
       cursor: pointer;
-      box-shadow: 0 6px 18px rgba(203, 45, 80, 0.4);
+      box-shadow: 0 6px 18px rgba(242, 76, 80, 0.4);
       transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .publish-btn:hover {
       transform: translateY(-2px);
-      box-shadow: 0 10px 24px rgba(203, 45, 80, 0.55);
+      box-shadow: 0 10px 24px rgba(242, 76, 80, 0.55);
     }
 
     .publish-btn:active {
@@ -546,7 +546,7 @@
 
     .feed-entry {
       background: rgba(18, 23, 25, 0.7);
-      border: 1px solid rgba(214, 206, 194, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       border-left: 3px solid var(--accent-bright);
       border-radius: 14px;
       padding: 22px;
@@ -555,7 +555,7 @@
     }
 
     .feed-entry:hover {
-      border-color: rgba(214, 206, 194, 0.24);
+      border-color: rgba(255, 255, 255, 0.24);
       border-left-color: var(--gold);
       background: rgba(22, 29, 31, 0.85);
       transform: translateX(3px);
@@ -584,9 +584,9 @@
       text-transform: uppercase;
       padding: 3px 8px;
       border-radius: 6px;
-      background: rgba(203, 45, 80, 0.15);
+      background: rgba(242, 76, 80, 0.15);
       color: var(--accent-bright);
-      border: 1px solid rgba(203, 45, 80, 0.35);
+      border: 1px solid rgba(242, 76, 80, 0.35);
     }
 
     .entry-date {
@@ -697,7 +697,7 @@
       max-width: 980px;
       margin: 36px auto 0;
       padding-top: 24px;
-      border-top: 1px dashed rgba(214, 206, 194, 0.1);
+      border-top: 1px dashed rgba(255, 255, 255, 0.1);
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -715,7 +715,7 @@
       right: 28px;
       padding: 12px 20px;
       border-radius: 999px;
-      background: linear-gradient(135deg, rgba(203, 45, 80, 0.95), rgba(168, 35, 66, 0.95));
+      background: linear-gradient(135deg, rgba(242, 76, 80, 0.95), rgba(168, 35, 66, 0.95));
       border: 1px solid rgba(255, 255, 255, 0.3);
       color: #fff;
       font-family: var(--font-display);
@@ -754,7 +754,7 @@
     }
     .mesh-orb-1 {
       width: 55vw; height: 55vw; top: -10vw; left: 10vw;
-      background: radial-gradient(circle, rgba(203, 45, 80, 0.3) 0%, rgba(168, 35, 66, 0.12) 45%, transparent 70%);
+      background: radial-gradient(circle, rgba(242, 76, 80, 0.3) 0%, rgba(168, 35, 66, 0.12) 45%, transparent 70%);
       animation: orbDrift1 22s ease-in-out infinite alternate;
     }
     .mesh-orb-2 {
@@ -764,7 +764,7 @@
     }
     .mesh-orb-3 {
       width: 44vw; height: 44vw; bottom: -6vh; left: 24vw;
-      background: radial-gradient(circle, rgba(212, 175, 55, 0.16) 0%, rgba(203, 45, 80, 0.1) 45%, transparent 70%);
+      background: radial-gradient(circle, rgba(242, 76, 80, 0.16) 0%, rgba(242, 76, 80, 0.1) 45%, transparent 70%);
       animation: orbDrift3 25s ease-in-out infinite alternate;
     }
     .mesh-orb-4 {
@@ -794,7 +794,7 @@
     }
 
     .hero-title, .section-heading h2 {
-      background: linear-gradient(135deg, #ffffff 0%, #fbf8f1 30%, #e2cdb3 65%, #cb2d50 95%) !important;
+      background: linear-gradient(135deg, #ffffff 0%, #fbf8f1 30%, #e2cdb3 65%, #f24c50 95%) !important;
       -webkit-background-clip: text !important;
       -webkit-text-fill-color: transparent !important;
     }
@@ -843,7 +843,7 @@
 
 .matrix-card {
   background: rgba(16, 21, 23, 0.75);
-  border: 1px solid rgba(214, 206, 194, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 16px;
   padding: 20px;
   display: flex;
@@ -852,7 +852,7 @@
 }
 
 .matrix-card:hover {
-  border-color: rgba(203, 45, 80, 0.4);
+  border-color: rgba(242, 76, 80, 0.4);
   background: rgba(22, 28, 31, 0.92);
   transform: translateY(-2px);
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
@@ -877,9 +877,9 @@
   letter-spacing: 0.12em;
   padding: 3px 8px;
   border-radius: 999px;
-  background: rgba(212, 175, 55, 0.15);
-  color: var(--gold-light, #f4e2a1);
-  border: 1px solid rgba(212, 175, 55, 0.3);
+  background: rgba(242, 76, 80, 0.15);
+  color: var(--gold-light, #ff8588);
+  border: 1px solid rgba(242, 76, 80, 0.3);
   text-transform: uppercase;
 }
 
@@ -927,7 +927,28 @@
   line-height: 1;
 }
 
-</style>
+
+    body { background: #0c0c0e !important; background-image: none !important; }
+    .atelier-card, .composer-card, .feed-entry {
+      background: #121216 !important;
+      border: 1px solid rgba(255, 255, 255, 0.08) !important;
+      border-radius: 10px !important;
+    }
+    .hero-eyebrow, .card-crest, .eyebrow {
+      display: inline-block;
+      background: rgba(242, 76, 80, 0.12) !important;
+      border: 1px solid rgba(242, 76, 80, 0.28) !important;
+      color: #ff6b6e !important;
+      padding: 3px 10px !important;
+      border-radius: 5px !important;
+    }
+    .publish-btn {
+      background: #e5484d !important;
+      border-radius: 6px !important;
+      color: #ffffff !important;
+    }
+
+  </style>
 </head>
 <body>
   <!-- AWWWARDS FLUID MESH GRADIENT AURORA -->

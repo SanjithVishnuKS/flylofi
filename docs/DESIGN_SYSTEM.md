@@ -14,13 +14,13 @@
 - **Brand Voice**: Quiet, precise, first-person singular (`I` / `my`) in `about.html`; zero hype or buzzwords
 
 ## 3. Color Palette
-- **Primary**: `#cb2d50` (Crimson aviation accent)
-- **Secondary**: `#d4af37` / `#f7dfa5` (Gold foil & telemetry highlights)
-- **Background**: `#0b0f11` / `#0e1316` (Machined dark slate)
-- **Surface**: `#12181c` (Elevated panel surface)
-- **Text**: `#fbf8f1` (Warm parchment white)
-- **Muted Text**: `#9ba5a0`
-- **Border**: `rgba(214, 206, 194, 0.14)`
+- **Primary**: `#f24c50` / `#e5484d` (Blueprint crimson-coral accent)
+- **Secondary**: `#ff6b6e` / `#ff8588` (Soft crimson highlight & eyebrow pill text)
+- **Background**: `#0c0c0e` / `#08080a` (Deep matte carbon)
+- **Surface**: `#121216` / `#16161b` (Elevated technical slate)
+- **Text**: `#ffffff` / `#f4f4f6`
+- **Muted Text**: `#8b8b95` / `#a1a1aa`
+- **Border**: `rgba(255, 255, 255, 0.08)`
 - **Success**: `#59dfa0`
 - **Warning**: `#f59e0b`
 - **Error**: `#ef4444`
